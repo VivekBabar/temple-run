@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Temple Dash — 3D Endless Runner</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- START SCREEN -->
+  <div id="startScreen" class="screen active">
+    <div class="screen-bg"></div>
+    <div class="ruins-left"></div>
+    <div class="ruins-right"></div>
+    <div class="start-content">
+      <div class="logo-wrap">
+        <div class="logo-glow"></div>
+        <h1 class="game-logo">TEMPLE<br/><span>DASH</span></h1>
+        <p class="logo-sub">RUN. SURVIVE. ASCEND.</p>
+      </div>
+      <div class="menu-panel">
+        <button class="btn-primary" id="btnPlay">
+          <span class="btn-icon">▶</span> PLAY NOW
+        </button>
+        <button class="btn-secondary" id="btnInstructions">HOW TO PLAY</button>
+        <button class="btn-secondary" id="btnLeaderboard">LEADERBOARD</button>
+      </div>
+      <div class="best-score-display">
+        BEST: <span id="menuHighScore">0</span>m
+      </div>
+    </div>
+    <div class="fire-particles" id="startFire"></div>
+  </div>
+
+  <!-- INSTRUCTIONS SCREEN -->
+  <div id="instructionsScreen" class="screen">
+    <div class="screen-bg"></div>
+    <div class="instructions-panel">
+      <h2 class="panel-title">HOW TO PLAY</h2>
+      <div class="controls-grid">
+        <div class="control-item">
+          <div class="key-icon">←</div>
+          <span>Move Left</span>
+        </div>
+        <div class="control-item">
+          <div class="key-icon">→</div>
+          <span>Move Right</span>
+        </div>
+        <div class="control-item">
+          <div class="key-icon">↑</div>
+          <span>Jump</span>
+        </div>
+        <div class="control-item">
+          <div class="key-icon">↓</div>
+          <span>Slide</span>
+        </div>
+        <div class="control-item">
+          <div class="key-icon">P</div>
+          <span>Pause</span>
+        </div>
+        <div class="control-item">
+          <div class="key-icon">📱</div>
+          <span>Swipe on Mobile</span>
+        </div>
+      </div>
+      <div class="powerup-guide">
+        <h3>POWER-UPS</h3>
+        <div class="pu-item"><span class="pu-icon pu-speed">⚡</span> Speed Boost — Run faster</div>
+        <div class="pu-item"><span class="pu-icon pu-magnet">🧲</span> Magnet — Auto-collect coins</div>
+        <div class="pu-item"><span class="pu-icon pu-shield">🛡</span> Shield — Block one obstacle</div>
+      </div>
+      <button class="btn-secondary" id="btnBackFromInst">← BACK</button>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD SCREEN -->
+  <div id="leaderboardScreen" class="screen">
+    <div class="screen-bg"></div>
+    <div class="instructions-panel">
+      <h2 class="panel-title">LEADERBOARD</h2>
+      <div id="leaderboardList" class="leaderboard-list">
+        <p class="no-scores">No scores yet. Be the first!</p>
+      </div>
+      <button class="btn-secondary" id="btnBackFromLb">← BACK</button>
+    </div>
+  </div>
+
+  <!-- GAME CANVAS -->
+  <div id="gameContainer" class="hidden">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div class="hud-left">
+        <div class="hud-score">
+          <span class="hud-label">SCORE</span>
+          <span class="hud-value" id="hudScore">0</span>
+        </div>
+        <div class="hud-coins">
+          <span class="coin-icon">⬡</span>
+          <span class="hud-value" id="hudCoins">0</span>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="hud-distance">
+          <span id="hudDistance">0</span><span class="hud-unit">m</span>
+        </div>
+        <div id="powerupBar" class="powerup-bar hidden">
+          <div class="pu-label" id="puLabel">SHIELD</div>
+          <div class="pu-progress-bg">
+            <div class="pu-progress-fill" id="puProgress"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-best">
+          <span class="hud-label">BEST</span>
+          <span class="hud-value" id="hudBest">0</span>
+        </div>
+        <button class="pause-btn" id="pauseBtn">⏸</button>
+      </div>
+    </div>
+
+    <!-- MOBILE CONTROLS -->
+    <div id="mobileControls">
+      <div class="mc-row">
+        <div class="mc-btn" id="mcUp">↑</div>
+      </div>
+      <div class="mc-row">
+        <div class="mc-btn" id="mcLeft">←</div>
+        <div class="mc-btn" id="mcDown">↓</div>
+        <div class="mc-btn" id="mcRight">→</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAUSE SCREEN -->
+  <div id="pauseScreen" class="overlay-screen hidden">
+    <div class="overlay-panel">
+      <h2 class="panel-title">PAUSED</h2>
+      <button class="btn-primary" id="btnResume">▶ RESUME</button>
+      <button class="btn-secondary" id="btnRestartFromPause">↺ RESTART</button>
+      <button class="btn-secondary" id="btnMenuFromPause">⌂ MENU</button>
+    </div>
+  </div>
+
+  <!-- GAME OVER SCREEN -->
+  <div id="gameOverScreen" class="overlay-screen hidden">
+    <div class="overlay-panel gameover-panel">
+      <div class="go-skull">☠</div>
+      <h2 class="panel-title go-title">GAME OVER</h2>
+      <div class="go-stats">
+        <div class="go-stat">
+          <span class="go-stat-label">DISTANCE</span>
+          <span class="go-stat-val" id="goDistance">0m</span>
+        </div>
+        <div class="go-stat">
+          <span class="go-stat-label">SCORE</span>
+          <span class="go-stat-val" id="goScore">0</span>
+        </div>
+        <div class="go-stat">
+          <span class="go-stat-label">COINS</span>
+          <span class="go-stat-val" id="goCoins">0</span>
+        </div>
+        <div class="go-stat highlight">
+          <span class="go-stat-label">BEST</span>
+          <span class="go-stat-val" id="goBest">0m</span>
+        </div>
+      </div>
+      <div id="newRecordBadge" class="new-record hidden">🏆 NEW RECORD!</div>
+      <button class="btn-primary" id="btnRestart">↺ PLAY AGAIN</button>
+      <button class="btn-secondary" id="btnMenuFromGO">⌂ MAIN MENU</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
